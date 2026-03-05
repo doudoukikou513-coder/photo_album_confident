@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Photo Album A4 PDF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:        #0b0e1a;
+      --surface:   #111627;
+      --border:    #1e2840;
+      --accent:    #e94560;
+      --gold:      #f5a623;
+      --text:      #d8e0f0;
+      --muted:     #5a6a8a;
+      --heading:   #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ── Background texture ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 20% 10%, rgba(233,69,96,.07) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 80%, rgba(245,166,35,.05) 0%, transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Language bar ── */
+    #lang-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11,14,26,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    #lang-bar span.lbl {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--muted);
+      margin-right: 4px;
+      font-weight: 500;
+    }
+    .lang-btn {
+      background: none;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all .2s;
+      white-space: nowrap;
+    }
+    .lang-btn:hover { color: var(--text); border-color: var(--border); }
+    .lang-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* ── Layout ── */
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 60px 28px 80px;
+    }
+
+    /* ── Header ── */
+    .page-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(233,69,96,.12);
+      border: 1px solid rgba(233,69,96,.3);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 22px;
+    }
+    h1 {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      color: var(--heading);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+    h1 em {
+      color: var(--accent);
+      font-style: italic;
+    }
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .subtitle strong { color: var(--gold); font-weight: 500; }
+
+    /* ── Divider ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 40px 0;
+      color: var(--border);
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .divider-dot { color: var(--accent); font-size: 10px; }
+
+    /* ── Sections ── */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 30px;
+      margin-bottom: 16px;
+      transition: border-color .25s;
+    }
+    .section:hover { border-color: rgba(233,69,96,.25); }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .section-icon {
+      font-size: 22px;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    h2 {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 1.15rem;
+      color: var(--heading);
+      font-weight: 400;
+    }
+
+    p { font-size: 14px; color: var(--text); margin-bottom: 10px; }
+    p:last-child { margin-bottom: 0; }
+
+    ul {
+      list-style: none;
+      margin-top: 8px;
+    }
+    ul li {
+      font-size: 14px;
+      color: var(--text);
+      padding: 5px 0 5px 20px;
+      position: relative;
+      border-bottom: 1px solid rgba(255,255,255,.03);
+    }
+    ul li:last-child { border-bottom: none; }
+    ul li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 11px;
+      top: 7px;
+    }
+
+    /* Highlight pill */
+    .pill {
+      display: inline-block;
+      background: rgba(245,166,35,.1);
+      border: 1px solid rgba(245,166,35,.25);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 10px;
+      margin: 2px 2px;
+      white-space: nowrap;
+    }
+    .pill.green {
+      background: rgba(34,197,94,.1);
+      border-color: rgba(34,197,94,.25);
+      color: #4ade80;
+    }
+    .pill.red {
+      background: rgba(233,69,96,.1);
+      border-color: rgba(233,69,96,.25);
+      color: #f87171;
+    }
+
+    /* Contact link */
+    a.contact-link {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(233,69,96,.3);
+      transition: border-color .2s;
+    }
+    a.contact-link:hover { border-color: var(--accent); }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 32px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+    footer strong { color: var(--text); }
+
+    /* ── Animations ── */
+    .section {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp .5s ease forwards;
+    }
+    .section:nth-child(1) { animation-delay: .05s }
+    .section:nth-child(2) { animation-delay: .1s }
+    .section:nth-child(3) { animation-delay: .15s }
+    .section:nth-child(4) { animation-delay: .2s }
+    .section:nth-child(5) { animation-delay: .25s }
+    .section:nth-child(6) { animation-delay: .3s }
+    .section:nth-child(7) { animation-delay: .35s }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 500px) {
+      .wrapper { padding: 32px 16px 60px; }
+      .section { padding: 20px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Language bar ── -->
+<nav id="lang-bar">
+  <span class="lbl">🌐</span>
+</nav>
+
+<!-- ── Content ── -->
+<div class="wrapper">
+  <header class="page-header">
+    <div class="badge">📷 Photo Album — A4 PDF</div>
+    <h1 id="pp-title">Politique de <em>confidentialité</em></h1>
+    <p class="subtitle" id="pp-subtitle">
+      Dernière mise à jour : <strong>Juin 2025</strong>
+    </p>
+  </header>
+
+  <div id="pp-content"></div>
+
+  <div class="divider"><span class="divider-dot">◆</span></div>
+
+  <footer id="pp-footer"></footer>
+</div>
+
+<script>
+const LANGS = [
+  {code:'fr',flag:'🇫🇷',label:'Français'},
+  {code:'en',flag:'🇬🇧',label:'English'},
+  {code:'es',flag:'🇪🇸',label:'Español'},
+  {code:'pt',flag:'🇧🇷',label:'Português'},
+  {code:'de',flag:'🇩🇪',label:'Deutsch'},
+  {code:'it',flag:'🇮🇹',label:'Italiano'},
+  {code:'no',flag:'🇳🇴',label:'Norsk'},
+  {code:'ru',flag:'🇷🇺',label:'Русский'},
+  {code:'uk',flag:'🇺🇦',label:'Українська'},
+  {code:'id',flag:'🇮🇩',label:'Indonesia'},
+  {code:'hi',flag:'🇮🇳',label:'हिन्दी'},
+  {code:'zh',flag:'🇨🇳',label:'中文'},
+  {code:'ar',flag:'🇸🇦',label:'العربية'},
+];
+
+const CONTENT = {
+  fr: {
+    title: 'Politique de <em>confidentialité</em>',
+    subtitle: 'Dernière mise à jour : <strong>Juin 2025</strong>',
+    sections: [
+      { icon:'🛡️', title:'Aucune collecte de données personnelles', body:`<p>L'extension <strong>Photo Album — A4 PDF</strong> ne collecte, ne stocke et ne transmet <strong>aucune donnée personnelle</strong> vous concernant.</p><p>Toutes vos photos et vos albums restent <span class="pill green">100 % locaux</span> sur votre appareil. Aucune image n'est jamais envoyée vers un serveur.</p>` },
+      { icon:'📷', title:'Vos photos restent sur votre appareil', body:`<p>Les images que vous ajoutez à l'extension sont traitées <strong>uniquement dans votre navigateur</strong>, via les API standard HTML5 (Canvas, File, Blob).</p><ul><li>Aucune photo n'est téléchargée vers un serveur</li><li>Aucun cloud, aucun stockage externe</li><li>Les images sont libérées de la mémoire à la fermeture de l'onglet</li></ul>` },
+      { icon:'📄', title:'Export PDF entièrement local', body:`<p>La génération du fichier PDF est réalisée <strong>directement dans votre navigateur</strong>, sans aucun appel réseau. Le fichier est créé et téléchargé localement sur votre machine.</p>` },
+      { icon:'✉️', title:'Formulaire de contact', body:`<p>L'extension propose un formulaire de contact optionnel. Si vous choisissez de l'utiliser, votre adresse e-mail et votre message sont transmis au service tiers <a class="contact-link" href="https://web3forms.com" target="_blank">Web3Forms</a> afin de nous les faire parvenir.</p><ul><li>Ces données sont utilisées <strong>uniquement</strong> pour répondre à votre message</li><li>Elles ne sont ni vendues, ni partagées, ni utilisées à des fins publicitaires</li><li>L'envoi est <span class="pill">volontaire</span> et déclenché uniquement par un clic explicite</li></ul>` },
+      { icon:'💾', title:'Stockage local (localStorage)', body:`<p>L'extension utilise le <strong>localStorage</strong> de votre navigateur uniquement pour mémoriser vos préférences de langue et les statistiques d'utilisation anonymes (nombre d'exports, nombre d'ouvertures) nécessaires au système de rappel de notation.</p><p>Ces données ne quittent jamais votre navigateur.</p>` },
+      { icon:'🚫', title:'Aucune publicité, aucun tracking', body:`<p>L'extension ne contient <strong>aucun système de publicité</strong>, aucun tracker analytique (Google Analytics, etc.), aucun cookie tiers.</p><ul><li><span class="pill red">0 publicité</span></li><li><span class="pill red">0 tracker</span></li><li><span class="pill red">0 cookie tiers</span></li></ul>` },
+      { icon:'📬', title:'Contact', body:`<p>Pour toute question relative à cette politique de confidentialité, vous pouvez nous contacter via le formulaire intégré à l'extension ou à l'adresse : <a class="contact-link" href="mailto:doudoukikou513@gmail.com">contact@example.com</a></p>` },
+    ],
+    footer: 'Cette politique s\'applique à l\'extension Chrome <strong>Photo Album — A4 PDF</strong>. Elle peut être mise à jour à tout moment ; la date ci-dessus indique la version en vigueur.',
+  },
+  en: {
+    title: '<em>Privacy</em> Policy',
+    subtitle: 'Last updated: <strong>June 2025</strong>',
+    sections: [
+      { icon:'🛡️', title:'No personal data collected', body:`<p>The <strong>Photo Album — A4 PDF</strong> extension does not collect, store, or transmit <strong>any personal data</strong> about you.</p><p>All your photos and albums remain <span class="pill green">100% local</span> on your device. No image is ever sent to a server.</p>` },
+      { icon:'📷', title:'Your photos stay on your device', body:`<p>Images you add to the extension are processed <strong>entirely within your browser</strong>, using standard HTML5 APIs (Canvas, File, Blob).</p><ul><li>No photo is uploaded to any server</li><li>No cloud, no external storage</li><li>Images are released from memory when the tab is closed</li></ul>` },
+      { icon:'📄', title:'Fully local PDF export', body:`<p>PDF generation is performed <strong>directly in your browser</strong> with no network calls. The file is created and downloaded locally on your machine.</p>` },
+      { icon:'✉️', title:'Contact form', body:`<p>The extension includes an optional contact form. If you choose to use it, your email address and message are sent to the third-party service <a class="contact-link" href="https://web3forms.com" target="_blank">Web3Forms</a> to forward them to us.</p><ul><li>This data is used <strong>solely</strong> to reply to your message</li><li>It is never sold, shared, or used for advertising</li><li>Submission is <span class="pill">voluntary</span> and only triggered by an explicit click</li></ul>` },
+      { icon:'💾', title:'Local storage (localStorage)', body:`<p>The extension uses your browser's <strong>localStorage</strong> only to remember your language preference and anonymous usage statistics (export count, open count) needed for the rating reminder system.</p><p>This data never leaves your browser.</p>` },
+      { icon:'🚫', title:'No ads, no tracking', body:`<p>The extension contains <strong>no advertising system</strong>, no analytics tracker (Google Analytics, etc.), and no third-party cookies.</p><ul><li><span class="pill red">0 ads</span></li><li><span class="pill red">0 trackers</span></li><li><span class="pill red">0 third-party cookies</span></li></ul>` },
+      { icon:'📬', title:'Contact', body:`<p>For any questions about this privacy policy, you can reach us via the form built into the extension or at: <a class="contact-link" href="mailto:doudoukikou513@gmail.com">contact@example.com</a></p>` },
+    ],
+    footer: 'This policy applies to the Chrome extension <strong>Photo Album — A4 PDF</strong>. It may be updated at any time; the date above indicates the current version.',
+  },
+  es: {
+    title: 'Política de <em>privacidad</em>',
+    subtitle: 'Última actualización: <strong>Junio 2025</strong>',
+    sections: [
+      { icon:'🛡️', title:'Sin recopilación de datos personales', body:`<p>La extensión <strong>Photo Album — A4 PDF</strong> no recopila, almacena ni transmite <strong>ningún dato personal</strong> sobre usted.</p><p>Todas sus fotos y álbumes permanecen <span class="pill green">100% locales</span> en su dispositivo. Ninguna imagen se envía nunca a un servidor.</p>` },
+      { icon:'📷', title:'Sus fotos permanecen en su dispositivo', body:`<p>Las imágenes que agrega a la extensión se procesan <strong>completamente en su navegador</strong>, usando las API estándar HTML5 (Canvas, File, Blob).</p><ul><li>Ninguna foto se carga en ningún servidor</li><li>Sin nube, sin almacenamiento externo</li><li>Las imágenes se liberan de la memoria al cerrar la pestaña</li></ul>` },
+      { icon:'📄', title:'Exportación PDF completamente local', body:`<p>La generación del PDF se realiza <strong>directamente en su navegador</strong> sin ninguna llamada de red. El archivo se crea y descarga localmente en su máquina.</p>` },
+      { icon:'✉️', title:'Formulario de contacto', body:`<p>La extensión incluye un formulario de contacto opcional. Si elige usarlo, su dirección de correo y mensaje se envían al servicio de terceros <a class="contact-link" href="https://web3forms.com" target="_blank">Web3Forms</a>.</p><ul><li>Estos datos se usan <strong>únicamente</strong> para responder su mensaje</li><li>No se venden, comparten ni usan con fines publicitarios</li><li>El envío es <span class="pill">voluntario</span> y solo se activa con un clic explícito</li></ul>` },
+      { icon:'💾', title:'Almacenamiento local (localStorage)', body:`<p>La extensión usa el <strong>localStorage</strong> de su navegador únicamente para recordar su preferencia de idioma y estadísticas de uso anónimas necesarias para el sistema de recordatorio de valoración.</p><p>Estos datos nunca salen de su navegador.</p>` },
+      { icon:'🚫', title:'Sin publicidad, sin rastreo', body:`<p>La extensión no contiene <strong>ningún sistema publicitario</strong>, ni rastreadores analíticos, ni cookies de terceros.</p><ul><li><span class="pill red">0 publicidad</span></li><li><span class="pill red">0 rastreadores</span></li><li><span class="pill red">0 cookies de terceros</span></li></ul>` },
+      { icon:'📬', title:'Contacto', body:`<p>Para cualquier pregunta sobre esta política, puede contactarnos mediante el formulario de la extensión o en: <a class="contact-link" href="mailto:doudoukikou513@gmail.com">contact@example.com</a></p>` },
+    ],
+    footer: 'Esta política se aplica a la extensión de Chrome <strong>Photo Album — A4 PDF</strong>. Puede actualizarse en cualquier momento.',
+  },
+  pt: {
+    title: 'Política de <em>privacidade</em>',
+    subtitle: 'Última atualização: <strong>Junho 2025</strong>',
+    sections: [
+      { icon:'🛡️', title:'Nenhuma coleta de dados pessoais', body:`<p>A extensão <strong>Photo Album — A4 PDF</strong> não coleta, armazena nem transmite <strong>nenhum dado pessoal</strong> sobre você.</p><p>Todas as suas fotos e álbuns permanecem <span class="pill green">100% locais</span> no seu dispositivo. Nenhuma imagem é enviada a um servidor.</p>` },
+      { icon:'📷', title:'Suas fotos ficam no seu dispositivo', body:`<p>As imagens adicionadas à extensão são processadas <strong>inteiramente no seu navegador</strong>, usando as APIs padrão HTML5 (Canvas, File, Blob).</p><ul><li>Nenhuma foto é enviada para nenhum servidor</li><li>Sem nuvem, sem armazenamento externo</li><li>As imagens são liberadas da memória ao fechar a aba</li></ul>` },
+      { icon:'📄', title:'Exportação PDF completamente local', body:`<p>A geração do PDF é feita <strong>diretamente no seu navegador</strong>, sem nenhuma chamada de rede. O arquivo é criado e baixado localmente na sua máquina.</p>` },
+      { icon:'✉️', title:'Formulário de contato', body:`<p>A extensão inclui um formulário de contato opcional. Se optar por usá-lo, seu e-mail e mensagem são enviados ao serviço de terceiros <a class="contact-link" href="https://web3forms.com" target="_blank">Web3Forms</a>.</p><ul><li>Esses dados são usados <strong>somente</strong> para responder sua mensagem</li><li>Não são vendidos, compartilhados nem usados para publicidade</li><li>O envio é <span class="pill">voluntário</span> e só é acionado com um clique explícito</li></ul>` },
+      { icon:'💾', title:'Armazenamento local (localStorage)', body:`<p>A extensão usa o <strong>localStorage</strong> do seu navegador apenas para lembrar sua preferência de idioma e estatísticas anônimas de uso necessárias para o sistema de lembrete de avaliação.</p><p>Esses dados nunca saem do seu navegador.</p>` },
+      { icon:'🚫', title:'Sem publicidade, sem rastreamento', body:`<p>A extensão não contém <strong>nenhum sistema de publicidade</strong>, nenhum rastreador analítico, nenhum cookie de terceiros.</p><ul><li><span class="pill red">0 publicidade</span></li><li><span class="pill red">0 rastreadores</span></li><li><span class="pill red">0 cookies de terceiros</span></li></ul>` },
+      { icon:'📬', title:'Contato', body:`<p>Para qualquer dúvida sobre esta política, você pode nos contatar pelo formulário da extensão ou em: <a class="contact-link" href="mailto:doudoukikou513@gmail.com">contact@example.com</a></p>` },
+    ],
+    footer: 'Esta política se aplica à extensão Chrome <strong>Photo Album — A4 PDF</strong>. Pode ser atualizada a qualquer momento.',
+  },
+  de: {
+    title: '<em>Datenschutz</em>-richtlinie',
+    subtitle: 'Letzte Aktualisierung: <strong>Juni 2025</strong>',
+    sections: [
+      { icon:'🛡️', title:'Keine Erhebung persönlicher Daten', body:`<p>Die Erweiterung <strong>Photo Album — A4 PDF</strong> erfasst, speichert oder übermittelt <strong>keinerlei persönliche Daten</strong> über Sie.</p><p>Alle Ihre Fotos und Alben bleiben <span class="pill green">100% lokal</span> auf Ihrem Gerät. Kein Bild wird jemals an einen Server gesendet.</p>` },
+      { icon:'📷', title:'Ihre Fotos bleiben auf Ihrem Gerät', body:`<p>Die zur Erweiterung hinzugefügten Bilder werden <strong>ausschließlich in Ihrem Browser</strong> verarbeitet, mithilfe der Standard-HTML5-APIs (Canvas, File, Blob).</p><ul><li>Kein Foto wird auf irgendeinen Server hochgeladen</li><li>Keine Cloud, kein externer Speicher</li><li>Bilder werden beim Schließen des Tabs aus dem Speicher gelöscht</li></ul>` },
+      { icon:'📄', title:'Vollständig lokaler PDF-Export', body:`<p>Die PDF-Erstellung erfolgt <strong>direkt in Ihrem Browser</strong> ohne Netzwerkaufruf. Die Datei wird lokal auf Ihrem Computer erstellt und heruntergeladen.</p>` },
+      { icon:'✉️', title:'Kontaktformular', body:`<p>Die Erweiterung enthält ein optionales Kontaktformular. Wenn Sie es verwenden, werden Ihre E-Mail-Adresse und Nachricht an den Drittanbieter <a class="contact-link" href="https://web3forms.com" target="_blank">Web3Forms</a> übermittelt.</p><ul><li>Diese Daten werden <strong>ausschließlich</strong> zur Beantwortung Ihrer Nachricht genutzt</li><li>Sie werden weder verkauft, geteilt noch zu Werbezwecken genutzt</li><li>Das Absenden ist <span class="pill">freiwillig</span> und nur durch einen expliziten Klick ausgelöst</li></ul>` },
+      { icon:'💾', title:'Lokaler Speicher (localStorage)', body:`<p>Die Erweiterung verwendet den <strong>localStorage</strong> Ihres Browsers ausschließlich zur Speicherung Ihrer Sprachpräferenz und anonymer Nutzungsstatistiken für das Bewertungserinnerungssystem.</p><p>Diese Daten verlassen Ihren Browser niemals.</p>` },
+      { icon:'🚫', title:'Keine Werbung, kein Tracking', body:`<p>Die Erweiterung enthält <strong>kein Werbesystem</strong>, keinen Analyse-Tracker, keine Drittanbieter-Cookies.</p><ul><li><span class="pill red">0 Werbung</span></li><li><span class="pill red">0 Tracker</span></li><li><span class="pill red">0 Drittanbieter-Cookies</span></li></ul>` },
+      { icon:'📬', title:'Kontakt', body:`<p>Bei Fragen zu dieser Datenschutzrichtlinie können Sie uns über das Formular in der Erweiterung oder unter <a class="contact-link" href="mailto:doudoukikou513@gmail.com">contact@example.com</a> erreichen.</p>` },
+    ],
+    footer: 'Diese Richtlinie gilt für die Chrome-Erweiterung <strong>Photo Album — A4 PDF</strong> und kann jederzeit aktualisiert werden.',
+  },
+  it: {
+    title: 'Informativa sulla <em>privacy</em>',
+    subtitle: 'Ultimo aggiornamento: <strong>Giugno 2025</strong>',
+    sections: [
+      { icon:'🛡️', title:'Nessuna raccolta di dati personali', body:`<p>L'estensione <strong>Photo Album — A4 PDF</strong> non raccoglie, archivia né trasmette <strong>alcun dato personale</strong> su di te.</p><p>Tutte le tue foto e i tuoi album rimangono <span class="pill green">100% locali</span> sul tuo dispositivo. Nessuna immagine viene mai inviata a un server.</p>` },
+      { icon:'📷', title:'Le tue foto rimangono sul tuo dispositivo', body:`<p>Le immagini aggiunte all'estensione vengono elaborate <strong>interamente nel tuo browser</strong>, tramite le API standard HTML5 (Canvas, File, Blob).</p><ul><li>Nessuna foto viene caricata su alcun server</li><li>Nessun cloud, nessun archivio esterno</li><li>Le immagini vengono liberate dalla memoria alla chiusura della scheda</li></ul>` },
+      { icon:'📄', title:'Esportazione PDF completamente locale', body:`<p>La generazione del PDF avviene <strong>direttamente nel tuo browser</strong>, senza alcuna chiamata di rete. Il file viene creato e scaricato localmente sul tuo computer.</p>` },
+      { icon:'✉️', title:'Modulo di contatto', body:`<p>L'estensione include un modulo di contatto opzionale. Se scegli di usarlo, il tuo indirizzo e-mail e il tuo messaggio vengono inviati al servizio di terze parti <a class="contact-link" href="https://web3forms.com" target="_blank">Web3Forms</a>.</p><ul><li>Questi dati vengono usati <strong>esclusivamente</strong> per rispondere al tuo messaggio</li><li>Non vengono venduti, condivisi né usati a fini pubblicitari</li><li>L'invio è <span class="pill">volontario</span> e attivato solo da un clic esplicito</li></ul>` },
+      { icon:'💾', title:'Archiviazione locale (localStorage)', body:`<p>L'estensione utilizza il <strong>localStorage</strong> del tuo browser solo per ricordare le tue preferenze di lingua e statistiche di utilizzo anonime per il sistema di promemoria di valutazione.</p><p>Questi dati non lasciano mai il tuo browser.</p>` },
+      { icon:'🚫', title:'Nessuna pubblicità, nessun tracciamento', body:`<p>L'estensione non contiene <strong>alcun sistema pubblicitario</strong>, nessun tracker analitico, nessun cookie di terze parti.</p><ul><li><span class="pill red">0 pubblicità</span></li><li><span class="pill red">0 tracker</span></li><li><span class="pill red">0 cookie di terze parti</span></li></ul>` },
+      { icon:'📬', title:'Contatto', body:`<p>Per qualsiasi domanda su questa informativa, puoi contattarci tramite il modulo dell'estensione o all'indirizzo: <a class="contact-link" href="mailto:doudoukikou513@gmail.com">contact@example.com</a></p>` },
+    ],
+    footer: 'Questa informativa si applica all\'estensione Chrome <strong>Photo Album — A4 PDF</strong> e può essere aggiornata in qualsiasi momento.',
+  },
+  no: {
+    title: '<em>Personvern</em>serklæring',
+    subtitle: 'Sist oppdatert: <strong>Juni 2025</strong>',
+    sections: [
+      { icon:'🛡️', title:'Ingen innsamling av personopplysninger', body:`<p>Utvidelsen <strong>Photo Album — A4 PDF</strong> samler ikke inn, lagrer eller sender <strong>ingen personopplysninger</strong> om deg.</p><p>Alle dine bilder og album forblir <span class="pill green">100% lokale</span> på enheten din. Ingen bilder sendes noen gang til en server.</p>` },
+      { icon:'📷', title:'Bildene dine forblir på enheten din', body:`<p>Bilder du legger til i utvidelsen behandles <strong>utelukkende i nettleseren din</strong>, ved hjelp av standard HTML5-APIer (Canvas, File, Blob).</p><ul><li>Ingen bilder lastes opp til noen server</li><li>Ingen sky, ingen ekstern lagring</li><li>Bilder frigjøres fra minnet når fanen lukkes</li></ul>` },
+      { icon:'📄', title:'Fullt lokal PDF-eksport', body:`<p>PDF-generering utføres <strong>direkte i nettleseren din</strong> uten nettverksanrop. Filen opprettes og lastes ned lokalt på maskinen din.</p>` },
+      { icon:'✉️', title:'Kontaktskjema', body:`<p>Utvidelsen har et valgfritt kontaktskjema. Hvis du velger å bruke det, sendes e-postadressen og meldingen din til tredjepartstjenesten <a class="contact-link" href="https://web3forms.com" target="_blank">Web3Forms</a>.</p><ul><li>Disse dataene brukes <strong>utelukkende</strong> til å svare på meldingen din</li><li>De selges ikke, deles ikke eller brukes til reklame</li><li>Innsending er <span class="pill">frivillig</span> og utløses kun av et eksplisitt klikk</li></ul>` },
+      { icon:'💾', title:'Lokal lagring (localStorage)', body:`<p>Utvidelsen bruker nettleserens <strong>localStorage</strong> kun for å huske språkpreferansen din og anonym bruksstatistikk for vurderingspåminnelsessystemet.</p><p>Disse dataene forlater aldri nettleseren din.</p>` },
+      { icon:'🚫', title:'Ingen reklame, ingen sporing', body:`<p>Utvidelsen inneholder <strong>ingen reklamefunksjon</strong>, ingen analysesporer, ingen tredjeparts informasjonskapsler.</p><ul><li><span class="pill red">0 reklame</span></li><li><span class="pill red">0 sporere</span></li><li><span class="pill red">0 tredjeparts cookies</span></li></ul>` },
+      { icon:'📬', title:'Kontakt', body:`<p>For spørsmål om denne personvernerklæringen kan du kontakte oss via skjemaet i utvidelsen eller på: <a class="contact-link" href="mailto:doudoukikou513@gmail.com">contact@example.com</a></p>` },
+    ],
+    footer: 'Denne erklæringen gjelder Chrome-utvidelsen <strong>Photo Album — A4 PDF</strong> og kan oppdateres når som helst.',
+  },
+  ru: {
+    title: 'Политика <em>конфиденциальности</em>',
+    subtitle: 'Последнее обновление: <strong>Июнь 2025</strong>',
+    sections: [
+      { icon:'🛡️', title:'Никаких персональных данных', body:`<p>Расширение <strong>Photo Album — A4 PDF</strong> не собирает, не хранит и не передаёт <strong>никаких персональных данных</strong> о вас.</p><p>Все ваши фото и альбомы остаются <span class="pill green">100% локально</span> на вашем устройстве. Ни одно изображение никогда не отправляется на сервер.</p>` },
+      { icon:'📷', title:'Ваши фото остаются на вашем устройстве', body:`<p>Добавляемые вами изображения обрабатываются <strong>исключительно в браузере</strong> с использованием стандартных HTML5 API (Canvas, File, Blob).</p><ul><li>Ни одно фото не загружается ни на какой сервер</li><li>Никакого облака, никакого внешнего хранилища</li><li>Изображения освобождаются из памяти при закрытии вкладки</li></ul>` },
+      { icon:'📄', title:'Полностью локальный экспорт PDF', body:`<p>Генерация PDF выполняется <strong>непосредственно в вашем браузере</strong> без каких-либо сетевых запросов. Файл создаётся и скачивается локально на вашу машину.</p>` },
+      { icon:'✉️', title:'Форма обратной связи', body:`<p>Расширение включает необязательную форму обратной связи. Если вы решите её использовать, ваш e-mail и сообщение передаются сервису <a class="contact-link" href="https://web3forms.com" target="_blank">Web3Forms</a>.</p><ul><li>Эти данные используются <strong>исключительно</strong> для ответа на ваше сообщение</li><li>Они не продаются, не передаются и не используются в рекламных целях</li><li>Отправка является <span class="pill">добровольной</span> и производится только по явному нажатию</li></ul>` },
+      { icon:'💾', title:'Локальное хранилище (localStorage)', body:`<p>Расширение использует <strong>localStorage</strong> браузера только для сохранения языковых предпочтений и анонимной статистики использования для системы напоминания об оценке.</p><p>Эти данные никогда не покидают ваш браузер.</p>` },
+      { icon:'🚫', title:'Никакой рекламы, никакой слежки', body:`<p>Расширение не содержит <strong>никакой рекламной системы</strong>, трекеров аналитики, сторонних cookie.</p><ul><li><span class="pill red">0 рекламы</span></li><li><span class="pill red">0 трекеров</span></li><li><span class="pill red">0 сторонних cookie</span></li></ul>` },
+      { icon:'📬', title:'Контакты', body:`<p>По любым вопросам, связанным с этой политикой, вы можете связаться с нами через форму в расширении или по адресу: <a class="contact-link" href="mailto:doudoukikou513@gmail.com">contact@example.com</a></p>` },
+    ],
+    footer: 'Эта политика применяется к расширению Chrome <strong>Photo Album — A4 PDF</strong> и может быть обновлена в любое время.',
+  },
+  uk: {
+    title: 'Політика <em>конфіденційності</em>',
+    subtitle: 'Останнє оновлення: <strong>Червень 2025</strong>',
+    sections: [
+      { icon:'🛡️', title:'Жодних персональних даних', body:`<p>Розширення <strong>Photo Album — A4 PDF</strong> не збирає, не зберігає і не передає <strong>жодних персональних даних</strong> про вас.</p><p>Усі ваші фото та альбоми залишаються <span class="pill green">100% локально</span> на вашому пристрої. Жодне зображення ніколи не надсилається на сервер.</p>` },
+      { icon:'📷', title:'Ваші фото залишаються на вашому пристрої', body:`<p>Зображення, які ви додаєте, обробляються <strong>виключно у вашому браузері</strong> за допомогою стандартних HTML5 API (Canvas, File, Blob).</p><ul><li>Жодне фото не завантажується на жоден сервер</li><li>Жодного хмарного або зовнішнього сховища</li><li>Зображення звільняються з пам'яті при закритті вкладки</li></ul>` },
+      { icon:'📄', title:'Повністю локальний експорт PDF', body:`<p>Генерація PDF виконується <strong>безпосередньо у вашому браузері</strong> без будь-яких мережевих запитів. Файл створюється та завантажується локально на вашому комп'ютері.</p>` },
+      { icon:'✉️', title:'Форма зворотного зв'язку', body:`<p>Розширення містить необов'язкову форму зворотного зв'язку. Якщо ви вирішите її використати, ваша адреса e-mail та повідомлення передаються сервісу <a class="contact-link" href="https://web3forms.com" target="_blank">Web3Forms</a>.</p><ul><li>Ці дані використовуються <strong>виключно</strong> для відповіді на ваше повідомлення</li><li>Вони не продаються, не передаються і не використовуються в рекламних цілях</li><li>Надсилання є <span class="pill">добровільним</span> і здійснюється лише за явним натисканням</li></ul>` },
+      { icon:'💾', title:'Локальне сховище (localStorage)', body:`<p>Розширення використовує <strong>localStorage</strong> браузера лише для збереження мовних налаштувань та анонімної статистики використання для системи нагадування про оцінку.</p><p>Ці дані ніколи не виходять за межі вашого браузера.</p>` },
+      { icon:'🚫', title:'Жодної реклами, жодного відстеження', body:`<p>Розширення не містить <strong>жодної рекламної системи</strong>, трекерів аналітики, сторонніх cookie.</p><ul><li><span class="pill red">0 реклами</span></li><li><span class="pill red">0 трекерів</span></li><li><span class="pill red">0 сторонніх cookie</span></li></ul>` },
+      { icon:'📬', title:'Контакти', body:`<p>З будь-яких питань щодо цієї політики ви можете зв'язатися з нами через форму в розширенні або за адресою: <a class="contact-link" href="mailto:doudoukikou513@gmail.com">contact@example.com</a></p>` },
+    ],
+    footer: 'Ця політика поширюється на розширення Chrome <strong>Photo Album — A4 PDF</strong> і може бути оновлена будь-коли.',
+  },
+  id: {
+    title: 'Kebijakan <em>Privasi</em>',
+    subtitle: 'Terakhir diperbarui: <strong>Juni 2025</strong>',
+    sections: [
+      { icon:'🛡️', title:'Tidak ada pengumpulan data pribadi', body:`<p>Ekstensi <strong>Photo Album — A4 PDF</strong> tidak mengumpulkan, menyimpan, atau mengirimkan <strong>data pribadi</strong> apa pun tentang Anda.</p><p>Semua foto dan album Anda tetap <span class="pill green">100% lokal</span> di perangkat Anda. Tidak ada gambar yang pernah dikirim ke server.</p>` },
+      { icon:'📷', title:'Foto Anda tetap di perangkat Anda', body:`<p>Gambar yang Anda tambahkan diproses <strong>sepenuhnya di browser Anda</strong>, menggunakan API HTML5 standar (Canvas, File, Blob).</p><ul><li>Tidak ada foto yang diunggah ke server mana pun</li><li>Tanpa cloud, tanpa penyimpanan eksternal</li><li>Gambar dibebaskan dari memori saat tab ditutup</li></ul>` },
+      { icon:'📄', title:'Ekspor PDF sepenuhnya lokal', body:`<p>Pembuatan PDF dilakukan <strong>langsung di browser Anda</strong> tanpa panggilan jaringan apa pun. File dibuat dan diunduh secara lokal di mesin Anda.</p>` },
+      { icon:'✉️', title:'Formulir kontak', body:`<p>Ekstensi menyertakan formulir kontak opsional. Jika Anda memilih untuk menggunakannya, alamat email dan pesan Anda dikirim ke layanan pihak ketiga <a class="contact-link" href="https://web3forms.com" target="_blank">Web3Forms</a>.</p><ul><li>Data ini digunakan <strong>hanya</strong> untuk membalas pesan Anda</li><li>Tidak dijual, dibagikan, atau digunakan untuk iklan</li><li>Pengiriman bersifat <span class="pill">sukarela</span> dan hanya dipicu oleh klik eksplisit</li></ul>` },
+      { icon:'💾', title:'Penyimpanan lokal (localStorage)', body:`<p>Ekstensi menggunakan <strong>localStorage</strong> browser Anda hanya untuk mengingat preferensi bahasa dan statistik penggunaan anonim untuk sistem pengingat penilaian.</p><p>Data ini tidak pernah meninggalkan browser Anda.</p>` },
+      { icon:'🚫', title:'Tanpa iklan, tanpa pelacakan', body:`<p>Ekstensi tidak mengandung <strong>sistem iklan</strong>, pelacak analitik, atau cookie pihak ketiga.</p><ul><li><span class="pill red">0 iklan</span></li><li><span class="pill red">0 pelacak</span></li><li><span class="pill red">0 cookie pihak ketiga</span></li></ul>` },
+      { icon:'📬', title:'Kontak', body:`<p>Untuk pertanyaan tentang kebijakan ini, Anda dapat menghubungi kami melalui formulir di ekstensi atau di: <a class="contact-link" href="mailto:doudoukikou513@gmail.com">contact@example.com</a></p>` },
+    ],
+    footer: 'Kebijakan ini berlaku untuk ekstensi Chrome <strong>Photo Album — A4 PDF</strong> dan dapat diperbarui kapan saja.',
+  },
+  hi: {
+    title: 'गोपनीयता <em>नीति</em>',
+    subtitle: 'अंतिम अपडेट: <strong>जून 2025</strong>',
+    sections: [
+      { icon:'🛡️', title:'कोई व्यक्तिगत डेटा एकत्र नहीं', body:`<p><strong>Photo Album — A4 PDF</strong> एक्सटेंशन आपके बारे में <strong>कोई व्यक्तिगत डेटा</strong> एकत्र, संग्रहीत या प्रसारित नहीं करता।</p><p>आपकी सभी फ़ोटो और एल्बम आपके डिवाइस पर <span class="pill green">100% स्थानीय</span> रहते हैं। कोई भी छवि किसी सर्वर को कभी नहीं भेजी जाती।</p>` },
+      { icon:'📷', title:'आपकी फ़ोटो आपके डिवाइस पर रहती हैं', body:`<p>एक्सटेंशन में जोड़ी गई छवियाँ <strong>पूरी तरह आपके ब्राउज़र में</strong> प्रोसेस होती हैं, मानक HTML5 API (Canvas, File, Blob) का उपयोग करके।</p><ul><li>कोई भी फ़ोटो किसी सर्वर पर अपलोड नहीं होती</li><li>कोई क्लाउड नहीं, कोई बाहरी स्टोरेज नहीं</li><li>टैब बंद होने पर छवियाँ मेमोरी से मुक्त हो जाती हैं</li></ul>` },
+      { icon:'📄', title:'पूरी तरह स्थानीय PDF निर्यात', body:`<p>PDF निर्माण <strong>सीधे आपके ब्राउज़र में</strong> किया जाता है, बिना किसी नेटवर्क कॉल के। फ़ाइल आपकी मशीन पर स्थानीय रूप से बनाई और डाउनलोड की जाती है।</p>` },
+      { icon:'✉️', title:'संपर्क फ़ॉर्म', body:`<p>एक्सटेंशन में एक वैकल्पिक संपर्क फ़ॉर्म है। यदि आप इसका उपयोग करना चुनते हैं, तो आपका ईमेल और संदेश तृतीय-पक्ष सेवा <a class="contact-link" href="https://web3forms.com" target="_blank">Web3Forms</a> को भेजे जाते हैं।</p><ul><li>ये डेटा <strong>केवल</strong> आपके संदेश का जवाब देने के लिए उपयोग किया जाता है</li><li>इसे बेचा, साझा या विज्ञापन के लिए उपयोग नहीं किया जाता</li><li>भेजना <span class="pill">स्वैच्छिक</span> है और केवल स्पष्ट क्लिक से होता है</li></ul>` },
+      { icon:'💾', title:'स्थानीय स्टोरेज (localStorage)', body:`<p>एक्सटेंशन आपके ब्राउज़र के <strong>localStorage</strong> का उपयोग केवल आपकी भाषा प्राथमिकता और रेटिंग रिमाइंडर के लिए अनामित उपयोग आँकड़े याद रखने के लिए करता है।</p><p>यह डेटा कभी आपके ब्राउज़र से बाहर नहीं जाता।</p>` },
+      { icon:'🚫', title:'कोई विज्ञापन नहीं, कोई ट्रैकिंग नहीं', body:`<p>एक्सटेंशन में <strong>कोई विज्ञापन प्रणाली</strong>, कोई एनालिटिक्स ट्रैकर, कोई तृतीय-पक्ष कुकी नहीं है।</p><ul><li><span class="pill red">0 विज्ञापन</span></li><li><span class="pill red">0 ट्रैकर</span></li><li><span class="pill red">0 तृतीय-पक्ष कुकी</span></li></ul>` },
+      { icon:'📬', title:'संपर्क', body:`<p>इस नीति के बारे में किसी भी प्रश्न के लिए, आप एक्सटेंशन के फ़ॉर्म या इस पते पर हमसे संपर्क कर सकते हैं: <a class="contact-link" href="mailto:doudoukikou513@gmail.com">contact@example.com</a></p>` },
+    ],
+    footer: 'यह नीति Chrome एक्सटेंशन <strong>Photo Album — A4 PDF</strong> पर लागू होती है और किसी भी समय अपडेट की जा सकती है।',
+  },
+  zh: {
+    title: '隐私<em>政策</em>',
+    subtitle: '最后更新：<strong>2025年6月</strong>',
+    sections: [
+      { icon:'🛡️', title:'不收集任何个人数据', body:`<p><strong>Photo Album — A4 PDF</strong> 扩展程序不收集、存储或传输<strong>任何关于您的个人数据</strong>。</p><p>您所有的照片和相册都<span class="pill green">100% 保留在本地</span>设备上。没有任何图像会被发送到服务器。</p>` },
+      { icon:'📷', title:'您的照片留在您的设备上', body:`<p>您添加的图片<strong>完全在您的浏览器中</strong>处理，使用标准 HTML5 API（Canvas、File、Blob）。</p><ul><li>没有照片会上传到任何服务器</li><li>无云存储，无外部存储</li><li>关闭标签页时图片从内存中释放</li></ul>` },
+      { icon:'📄', title:'完全本地化的 PDF 导出', body:`<p>PDF 生成<strong>直接在您的浏览器中</strong>完成，无需任何网络调用。文件在您的计算机上本地创建并下载。</p>` },
+      { icon:'✉️', title:'联系表单', body:`<p>扩展程序包含一个可选的联系表单。如果您选择使用它，您的电子邮件地址和消息将发送给第三方服务 <a class="contact-link" href="https://web3forms.com" target="_blank">Web3Forms</a>。</p><ul><li>这些数据<strong>仅</strong>用于回复您的消息</li><li>不会被出售、共享或用于广告目的</li><li>提交是<span class="pill">自愿的</span>，仅通过明确点击触发</li></ul>` },
+      { icon:'💾', title:'本地存储（localStorage）', body:`<p>扩展程序仅使用您浏览器的 <strong>localStorage</strong> 来记住您的语言偏好和评分提醒系统所需的匿名使用统计信息。</p><p>这些数据永远不会离开您的浏览器。</p>` },
+      { icon:'🚫', title:'无广告，无追踪', body:`<p>扩展程序不包含<strong>任何广告系统</strong>、分析追踪器或第三方 Cookie。</p><ul><li><span class="pill red">0 广告</span></li><li><span class="pill red">0 追踪器</span></li><li><span class="pill red">0 第三方 Cookie</span></li></ul>` },
+      { icon:'📬', title:'联系方式', body:`<p>如有关于本隐私政策的任何问题，您可以通过扩展程序中的表单或以下地址联系我们：<a class="contact-link" href="mailto:doudoukikou513@gmail.com">contact@example.com</a></p>` },
+    ],
+    footer: '本政策适用于 Chrome 扩展程序 <strong>Photo Album — A4 PDF</strong>，可随时更新。',
+  },
+  ar: {
+    title: 'سياسة <em>الخصوصية</em>',
+    subtitle: 'آخر تحديث: <strong>يونيو 2025</strong>',
+    sections: [
+      { icon:'🛡️', title:'لا يتم جمع بيانات شخصية', body:`<p>لا يقوم امتداد <strong>Photo Album — A4 PDF</strong> بجمع أو تخزين أو نقل <strong>أي بيانات شخصية</strong> عنك.</p><p>جميع صورك وألبوماتك تبقى <span class="pill green">محلية بنسبة 100%</span> على جهازك. لا يُرسَل أي صورة إلى خادم.</p>` },
+      { icon:'📷', title:'صورك تبقى على جهازك', body:`<p>تتم معالجة الصور التي تضيفها <strong>داخل متصفحك تماماً</strong>، باستخدام واجهات برمجة HTML5 القياسية (Canvas, File, Blob).</p><ul><li>لا يتم رفع أي صورة إلى أي خادم</li><li>لا سحابة، لا تخزين خارجي</li><li>يتم تحرير الصور من الذاكرة عند إغلاق التبويب</li></ul>` },
+      { icon:'📄', title:'تصدير PDF محلي بالكامل', body:`<p>يتم إنشاء ملف PDF <strong>مباشرةً في متصفحك</strong> دون أي طلبات شبكية. يتم إنشاء الملف وتنزيله محلياً على جهازك.</p>` },
+      { icon:'✉️', title:'نموذج الاتصال', body:`<p>يتضمن الامتداد نموذج اتصال اختيارياً. إذا اخترت استخدامه، يتم إرسال عنوان بريدك الإلكتروني ورسالتك إلى خدمة الطرف الثالث <a class="contact-link" href="https://web3forms.com" target="_blank">Web3Forms</a>.</p><ul><li>تُستخدم هذه البيانات <strong>فقط</strong> للرد على رسالتك</li><li>لا تُباع أو تُشارك أو تُستخدم لأغراض إعلانية</li><li>الإرسال <span class="pill">طوعي</span> ويتم فقط عند نقر صريح</li></ul>` },
+      { icon:'💾', title:'التخزين المحلي (localStorage)', body:`<p>يستخدم الامتداد <strong>localStorage</strong> في متصفحك فقط لتذكر تفضيلات اللغة وإحصاءات الاستخدام المجهولة اللازمة لنظام تذكير التقييم.</p><p>هذه البيانات لا تغادر متصفحك أبداً.</p>` },
+      { icon:'🚫', title:'لا إعلانات، لا تتبع', body:`<p>لا يحتوي الامتداد على <strong>أي نظام إعلاني</strong>، ولا متتبعات تحليلية، ولا ملفات تعريف ارتباط من أطراف ثالثة.</p><ul><li><span class="pill red">0 إعلان</span></li><li><span class="pill red">0 متتبع</span></li><li><span class="pill red">0 ملف ارتباط</span></li></ul>` },
+      { icon:'📬', title:'التواصل', body:`<p>لأي استفسار حول هذه السياسة، يمكنك التواصل معنا عبر النموذج المدمج في الامتداد أو على: <a class="contact-link" href="mailto:doudoukikou513@gmail.com">contact@example.com</a></p>` },
+    ],
+    footer: 'تسري هذه السياسة على امتداد Chrome <strong>Photo Album — A4 PDF</strong> ويمكن تحديثها في أي وقت.',
+  },
+};
+
+let currentLang = 'fr';
+
+function render(lang) {
+  const d = CONTENT[lang];
+  if (!d) return;
+  currentLang = lang;
+
+  // RTL support
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+  document.getElementById('pp-title').innerHTML = d.title;
+  document.getElementById('pp-subtitle').innerHTML = d.subtitle;
+  document.getElementById('pp-footer').innerHTML = d.footer;
+
+  const cont = document.getElementById('pp-content');
+  cont.innerHTML = d.sections.map((s, i) => `
+    <div class="section" style="animation-delay:${.05 + i * .05}s">
+      <div class="section-header">
+        <span class="section-icon">${s.icon}</span>
+        <h2>${s.title}</h2>
+      </div>
+      ${s.body}
+    </div>
+  `).join('');
+
+  // Update active lang btn
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+
+  // Update tab title
+  document.title = `Privacy Policy — Photo Album A4 PDF (${lang.toUpperCase()})`;
+}
+
+// Build lang bar
+const bar = document.getElementById('lang-bar');
+const lbl = document.createElement('span');
+lbl.className = 'lbl';
+lbl.textContent = '🌐';
+bar.appendChild(lbl);
+
+LANGS.forEach(l => {
+  const btn = document.createElement('button');
+  btn.className = 'lang-btn';
+  btn.dataset.lang = l.code;
+  btn.textContent = l.flag + ' ' + l.label;
+  btn.onclick = () => render(l.code);
+  bar.appendChild(btn);
+});
+
+// Auto-detect browser language
+const browserLang = (navigator.language || 'fr').slice(0, 2).toLowerCase();
+const supported = LANGS.map(l => l.code);
+render(supported.includes(browserLang) ? browserLang : 'fr');
+</script>
+</body>
+</html>
